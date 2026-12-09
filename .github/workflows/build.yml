@@ -1,4 +1,5 @@
 
+
 name: Build JARVIS APK
 
 on:
@@ -15,21 +16,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-  with:
-    ref: main
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - uses: actions/setup-java@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: subosito/flutter-action@v2
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
           channel: stable
 
       - name: Extract Flutter project
         run: unzip -o JARVIS_Android_Source-2.zip -d .
+
+      - name: Check project folder
+        run: ls -la
 
       - name: Prepare Android
         working-directory: JARVIS_Android
@@ -63,4 +70,4 @@ jobs:
           name: JARVIS Build ${{ github.run_number }}
           prerelease: true
           files: JARVIS.apk
-
+concurrency: 
